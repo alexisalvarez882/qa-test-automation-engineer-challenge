@@ -1,113 +1,240 @@
-# 🧪 QA / Test Automation Engineer Challenge – Choose Your Test
+# QA Test Automation — Automation Exercise
 
-Welcome to the **QA / Test Automation Engineer Challenge!** 🔍🧼
-This challenge is designed to evaluate your ability to test modern web applications with a strong focus on **automation, coverage, and clarity**.
-
-## 🎯 Context
-
-At NaNLABS, we believe **quality is a shared responsibility**—but we count on QA engineers to lead the way. We want to see how you approach building a **realistic and maintainable test strategy**, especially in modern JavaScript environments.
-
-Your task is to **design and implement an end-to-end test suite** using a tool like **Cypress** (preferred) to automate UI and API flows. You’ll be working with a real or realistic frontend page and API.
+End-to-end and API test suite for [https://automationexercise.com](https://automationexercise.com), built with Playwright and TypeScript.
 
 ---
 
-## 🕹 Choose Your Page to Test
+## Technologies
 
-You may test **any of the following public pages**. Choose one and briefly explain why you picked it.
-
-### ✅ Suggested Test Pages
-
-Choose a known test site such as:
-
-- [https://demoqa.com](https://demoqa.com)
-- [https://the-internet.herokuapp.com](https://the-internet.herokuapp.com)
-- [https://automationexercise.com](https://automationexercise.com)
-
-Focus on testing a **specific user flow** (e.g., form submission, login process, navigation, or data filtering) using **Cypress or another modern test automation framework**.
-
-> [!NOTE]
-> You can choose a different public test site if you prefer—just make sure it’s stable, accessible, and has a clear user flow to automate.
+| Technology                                   | Purpose |
+|----------------------------------------------|---|
+| [Playwright](https://playwright.dev)         | Browser automation and API testing |
+| [TypeScript](https://www.typescriptlang.org) | Type-safe test code |
+| [Faker.js](https://fakerjs.dev)              | Dynamic test data generation |
+| [dotenv](https://github.com/motdotla/dotenv) | Environment variable management |
+| Node.js (22)                                 | Runtime |
 
 ---
 
-## 📦 Deliverables
+## Application Under Test
 
-> 📥 **Your submission must be a Pull Request that includes:**
+**URL:** [https://automationexercise.com](https://automationexercise.com)
 
-- A folder with your automated test suite.
-- A `README.md` that describes:
+A publicly available e-commerce demo site used as a stable testing target. The suite covers the **user signup flow** end-to-end and validates user authentication via the site's REST API.
 
-  - What tool you used and why.
-  - How to run the tests locally.
-  - What the tests cover and what could be improved with more time.
+Tested flows:
+- New user registration (full form — initial signup + account information + address)
+- Duplicate email registration (error handling)
+- Invalid input validation (empty name, malformed email)
+- Backend authentication (`POST /api/verifyLogin`)
+- Backend user retrieval (`GET /api/getUserDetailByEmail`)
 
-- Bonus (if API testing): include a few **Postman**, **Swagger**, or **Cypress API tests** that complement your UI flows.
-- Bonus (if exploratory): include an optional **manual test plan or checklist** with potential corner cases or exploratory notes.
+---
 
-> [!TIP]
-> You may use GitHub Actions or other CI tools to show test automation in action, but this is not required.
+## Requirements
 
-## 🧪 Suggested Folder Structure
+- **Node.js 22+** — [Download](https://nodejs.org)
+- **npm** (bundled with Node.js)
+- A `.env` file at the project root (see [Environment Variables](#environment-variables))
 
-```txt
-/
-├── .github/
-│   └── workflows/
-├── tests/
-│   └── e2e/
-│       └── [your_test_file].spec.js
-├── docs/
-│   └── TESTING_PLAN.md (optional)
-├── cypress.config.js (if using Cypress)
-├── README.md
-└── ...
+---
+
+## Installation
+
+```bash
+# 1. Clone the repository
+git clone <repository-url>
+cd qa-test-automation-engineer-challenge-main
+
+# 2. Install Node dependencies
+npm ci
+
+# 3. Install Playwright browsers
+npx playwright install --with-deps
 ```
 
-## 🌟 Nice to Have
+---
 
-> 💡 **Bonus Points For:**
+## Environment Variables
 
-- Testing across **multiple screen sizes** or devices (mobile, tablet, desktop).
-- Including **edge cases and failure handling** in your tests.
-- Including **basic test coverage metrics**.
-- Including **Postman or Swagger** examples for REST API validation.
-- Using **GitHub Actions or any CI** to run the tests on pull request.
-- Including tests that validate behavior after state changes or updates (e.g., after clicking a button, submitting a form).
+Create a `.env` file in the project root:
 
-> [!TIP]
-> Want extra inspiration? Check out our **[Awesome NaNLABS repository](https://github.com/nanlabs/awesome-nan)** for tips on structure, testing tools, and automation examples.
+```env
+PLAYWRIGHT_DEFAULT_PASSWORD=your_test_password_here
+```
 
-## 🧪 Submission Guidelines
+| Variable | Required | Description |
+|---|---|---|
+| `PLAYWRIGHT_DEFAULT_PASSWORD` | Yes | Password used when registering test accounts via `SignupEntity` |
 
-> 📌 **Follow these steps to submit your solution:**
+---
 
-1. **Fork this repository.**
-2. **Create a feature branch** with your test suite.
-3. **Commit your changes** with clear messages.
-4. **Open a Pull Request** following the provided template.
-5. **We’ll review and provide feedback.**
+## Running the Tests
 
-## ✅ Evaluation Criteria
+### Run all tests (default: `desktop-chrome`)
 
-> 🔍 **What we’ll be looking at:**
+```bash
+npm run test
+```
 
-- Coverage and clarity of your test strategy.
-- Use of best practices in test structure and tool usage.
-- Automation quality and ability to debug failing tests.
-- Clarity of README and instructions.
-- Proactive mindset: testing for edge cases, unexpected inputs, and accessibility.
+### Run all tests across every configured project
 
-## 💬 Final Notes
+```bash
+npx playwright test
+```
 
-> [!TIP]
-> Don’t overthink it—we care more about how you think than about perfection!
+### Run a specific project
 
-A few tips:
+```bash
+# Desktop
+npx playwright test --project=desktop-chrome
+npx playwright test --project=desktop-firefox
+npx playwright test --project=desktop-safari
 
-- Pick something you're comfortable with or excited to try.
-- Make your tests easy to read, run, and maintain.
-- Call out assumptions or tradeoffs in your README.
+# Tablet
+npx playwright test --project=tablet-ipad
+npx playwright test --project=tablet-ipad-landscape
 
-## 🏁 Good luck and happy testing
+# Mobile
+npx playwright test --project=mobile-iphone
+npx playwright test --project=mobile-iphone-landscape
+npx playwright test --project=mobile-android
+npx playwright test --project=mobile-android-landscape
+```
 
-If you have any questions, don’t hesitate to reach out. 🧪💬
+### Run a specific spec file
+
+```bash
+npx playwright test tests/signup.spec.ts
+npx playwright test tests/login.spec.ts
+```
+
+### Run by test suite tag
+
+```bash
+# Smoke tests only
+npx playwright test --grep "Smoke Test"
+
+# Regression tests only
+npx playwright test --grep "Regression Test"
+```
+
+### Run in headed mode (visible browser)
+
+```bash
+npm run test:headed
+```
+
+---
+
+## Viewing Reports
+
+### Open the HTML report after a run
+
+```bash
+npm run test:report
+```
+
+This opens the Playwright HTML report in your default browser. The report includes:
+- Pass / fail status per test and project
+- Step-by-step trace on failure
+- Screenshots captured on failure
+- Full request/response log for API tests
+
+### Trace viewer (for failed tests)
+
+Traces are collected on the first retry of any failing test. To inspect a trace:
+
+```bash
+npx playwright show-trace path/to/trace.zip
+```
+
+---
+
+## Project Structure
+
+```
+.
+├── .github/
+│   └── workflows/
+│       └── playwright.yml       # CI workflow
+├── backend/
+│   ├── interfaces/
+│   │   └── login.response.interface.ts
+│   └── login.client.ts          # API client (verifyLogin, getUserDetailByEmail)
+├── entities/
+│   └── signup.entity.ts         # Test data model (faker-generated)
+├── pages/
+│   ├── components/
+│   │   └── top.navigation.bar.page.ts
+│   ├── base.page.ts
+│   ├── home.page.ts
+│   ├── login.signup.page.ts
+│   ├── signup.page.ts
+│   └── created.account.page.ts
+├── tests/
+│   ├── signup.spec.ts           # UI signup tests (smoke + regression)
+│   └── login.spec.ts            # API tests (verifyLogin + getUserDetailByEmail)
+├── utils/
+│   ├── signup.action.ts         # Shared signup helper used by fixtures and beforeAll
+│   ├── test.setup.ts            # Playwright fixture definitions
+│   ├── test.suite.enum.ts
+│   └── title.enum.ts
+├── playwright.config.ts
+├── TEST_COVERAGE.md             # Coverage metrics mapped to the test plan
+└── test.plan.md                 # Full manual test plan (32 cases)
+```
+
+---
+
+## GitHub Actions
+
+The workflow file is located at `.github/workflows/playwright.yml`.
+
+### Triggers
+
+| Event | Condition |
+|---|---|
+| Pull request | Targeting `main` |
+| Scheduled | Every weekday at 07:00 UTC (`0 7 * * 1-5`) |
+
+### Matrix strategy
+
+Each of the 9 Playwright projects runs as an independent parallel job. WebKit-based projects (Safari, iPad, iPhone) run on `macos-latest`; Chromium and Firefox projects run on `ubuntu-latest`.
+
+```
+desktop-chrome    → ubuntu-latest
+desktop-firefox   → ubuntu-latest
+desktop-safari    → macos-latest
+tablet-ipad       → macos-latest
+tablet-ipad-landscape → macos-latest
+mobile-iphone     → macos-latest
+mobile-iphone-landscape → macos-latest
+mobile-android    → ubuntu-latest
+mobile-android-landscape → ubuntu-latest
+```
+
+`fail-fast: false` ensures all projects finish even when one fails, giving a full cross-browser picture on every run.
+
+### Artifacts
+
+Each job uploads two artifacts (retained 7 days):
+- `playwright-report-<project>` — full HTML report
+- `test-results-<project>` — `test-results.json`
+
+### Required secret
+
+Add the following secret to your repository under **Settings → Secrets and variables → Actions**:
+
+| Secret | Description |
+|---|---|
+| `PLAYWRIGHT_DEFAULT_PASSWORD` | Password used when creating test accounts |
+
+---
+
+## Documentation
+
+| File | Description |
+|---|---|
+| [`test.plan.md`](test.plan.md) | Full manual test plan with 32 cases across 4 sections (Initial Signup Form, Account Information, Address & Contact, Edge Cases & Exploratory) |
+| [`TEST_COVERAGE.md`](TEST_COVERAGE.md) | Automation coverage metrics — maps each test plan case to its automated test, shows section-level coverage percentages, and lists prioritised automation gaps |

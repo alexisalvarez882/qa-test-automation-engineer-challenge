@@ -1,0 +1,20 @@
+{
+  "name": "qa-test-automation-engineer-challenge-main-alexis",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test --project=desktop-chrome",
+    "test:report": "playwright show-report",
+    "test:headed": "playwright test --headed"
+  },
+  "keywords": [],
+  "author": "Alexis Freitas",
+  "license": "ISC",
+  "description": "Test automation project in Playwright",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.5.0",
+    "dotenv": "^17.4.0",
+    "@faker-js/faker": "^10.4.0"
+  }
+}
